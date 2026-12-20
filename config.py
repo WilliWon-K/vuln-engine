@@ -32,6 +32,7 @@ class Settings(BaseSettings):
         "cert_eu": "https://cert.europa.eu/publications/security-advisories-rss",
         "ubuntu": "https://ubuntu.com/security/notices/rss.xml",
         "redhat": "https://access.redhat.com/errata-search/feed/?q=*&advisory_type=Security+Advisory&severity=Critical",
+        "qualys_research": "https://blog.qualys.com/vulnerabilities-threat-research/feed",
     }
 
     # ── DefectDojo ──

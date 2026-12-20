@@ -7,6 +7,7 @@ import logging
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from config import settings
 from models import VulnAlert
 
@@ -132,6 +133,15 @@ class AlertManager:
         except Exception as e:
             logger.error(f"Teams alert failed: {e}")
 
+    # ── Plage horaire ──
+
+    def _is_business_hours(self) -> bool:
+        """Vérifie si on est en heures ouvrées (lun-ven 8h-18h, Europe/Paris)."""
+        now = datetime.now(ZoneInfo("Europe/Paris"))
+        if now.weekday() >= 5:  # samedi ou dimanche
+            return False
+        return 8 <= now.hour < 18
+
     # ── Dispatch ──
 
     async def dispatch(self, alerts: list[VulnAlert]):
@@ -139,10 +149,16 @@ class AlertManager:
         for alert in alerts:
             await self.push_to_defectdojo(alert)
 
-            # Email + Teams seulement pour CRITICAL ou zero-day
+            # Email + Teams seulement pour CRITICAL ou zero-day, en heures ouvrées
             if alert.severity == "Critical" or alert.is_zero_day:
-                await self.send_email_alert(alert)
-                await self.send_teams_alert(alert)
+                if self._is_business_hours():
+                    await self.send_email_alert(alert)
+                    await self.send_teams_alert(alert)
+                else:
+                    logger.info(
+                        f"Hors plage horaire — alerte Teams/email ignorée pour "
+                        f"{alert.cve_id or alert.title}"
+                    )
 
     # ── Helpers ──
 

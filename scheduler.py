@@ -10,6 +10,7 @@ from matching import MatchingEngine
 from alerting import AlertManager
 from ocs_cache import ocs_cache
 from config import settings
+from cve_journal import log_alerts
 
 logger = logging.getLogger("vuln-engine.scheduler")
 
@@ -28,6 +29,7 @@ async def run_nvd_delta():
     logger.info("⏰ Running NVD delta collector...")
     alerts = await nvd_collector.collect()
     if alerts:
+        log_alerts(alerts)
         matched = matching_engine.match(alerts)
         if matched:
             await alert_manager.dispatch(matched)
@@ -38,6 +40,7 @@ async def run_cisa_kev():
     logger.info("⏰ Running CISA KEV collector...")
     alerts = await cisa_collector.collect()
     if alerts:
+        log_alerts(alerts)
         matched = matching_engine.match(alerts)
         if matched:
             await alert_manager.dispatch(matched)
@@ -48,6 +51,7 @@ async def run_vendor_rss():
     logger.info("⏰ Running Vendor RSS collector...")
     alerts = await vendor_collector.collect()
     if alerts:
+        log_alerts(alerts)
         matched = matching_engine.match(alerts)
         if matched:
             await alert_manager.dispatch(matched)
@@ -57,6 +61,7 @@ async def run_intersystems():
     logger.info("⏰ Running InterSystems collector...")
     alerts = await intersystems_collector.collect()
     if alerts:
+        log_alerts(alerts)
         matched = matching_engine.match(alerts)
         if matched:
             await alert_manager.dispatch(matched)

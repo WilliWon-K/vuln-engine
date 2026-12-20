@@ -24,7 +24,6 @@ class NVDDeltaCollector:
         params = {
             "lastModStartDate": self.last_check.strftime("%Y-%m-%dT%H:%M:%S.000"),
             "lastModEndDate": now.strftime("%Y-%m-%dT%H:%M:%S.000"),
-            "cvssV3Severity": "CRITICAL",  # que les critiques pour le delta rapide
         }
 
         headers = {}

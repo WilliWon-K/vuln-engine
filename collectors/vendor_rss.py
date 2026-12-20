@@ -77,20 +77,18 @@ class VendorRSSCollector:
                     severity = self._guess_severity(full_text)
                     is_zero = self._is_zero_day_hint(full_text)
 
-                    # On ne remonte que les HIGH+ ou zero-day
-                    if severity in (Severity.CRITICAL, Severity.HIGH) or is_zero:
-                        alert = VulnAlert(
-                            cve_id=cve_ids[0] if cve_ids else None,
-                            title=f"[{feed_name.upper()}] {title}",
-                            description=summary[:500],
-                            severity=Severity.CRITICAL if is_zero else severity,
-                            source=AlertSource.VENDOR,
-                            source_url=link,
-                            is_zero_day=is_zero,
-                            is_actively_exploited=is_zero,
-                        )
-                        alerts.append(alert)
-                        total_new += 1
+                    alert = VulnAlert(
+                        cve_id=cve_ids[0] if cve_ids else None,
+                        title=f"[{feed_name.upper()}] {title}",
+                        description=summary[:500],
+                        severity=Severity.CRITICAL if is_zero else severity,
+                        source=AlertSource.VENDOR,
+                        source_url=link,
+                        is_zero_day=is_zero,
+                        is_actively_exploited=is_zero,
+                    )
+                    alerts.append(alert)
+                    total_new += 1
 
                 # Marquer tous comme vus
                 for entry in feed.entries:
