@@ -153,7 +153,7 @@ vuln-engine/
 - [ ] **Déploiement Docker Compose** (prochain commit)
 - [ ] Support du format **CSAF 2.0** pour les sources éditeurs
 - [ ] Scoring **EPSS** en complément du CVSS
-- [ ] Webhook Slack / Teams pour l'alerting
+
 - [ ] Mode **read-replica** pour la haute dispo
 - [ ] Interface web minimaliste (sans DefectDojo)
 
