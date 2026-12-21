@@ -28,7 +28,7 @@ Dans un parc hétérogène Linux/Windows, savoir **en continu** quelles machines
 
 ## 🏗️ Architecture
 
-![Architecture vuln-engine](docs/architecture.png)
+![Architecture vuln-engine](docs/vuln-engine-archi.png)
 
 **Flux :**
 
