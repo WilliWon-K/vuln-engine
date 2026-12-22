@@ -64,7 +64,7 @@ Les collecteurs sont **modulaires** : ajouter une source = créer un fichier dan
 ### Installation
 
 ```bash
-git clone https://github.com/WilliWon-K/vuln-engine.git
+git clone https://github.com/wmourzelas/vuln-engine.git
 cd vuln-engine
 pip install -r requirements.txt
 ```
@@ -163,7 +163,7 @@ MIT — fais-en ce que tu veux, mais garde le crédit.
 
 <div align="center">
 
-**Développé par [William MOURZELAS](https://github.com/WilliWon-K)**
+**Développé par [William MOURZELAS](https://github.com/wmourzelas)**
 Alternant Cybersécurité @ Talan · Objectif : pentest & red team
 
 </div>
