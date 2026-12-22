@@ -150,11 +150,8 @@ vuln-engine/
 
 ## 🛣️ Roadmap
 
-- [ ] **Déploiement Docker Compose** (prochain commit)
-- [ ] Scoring **EPSS** en complément du CVSS
-
-- [ ] Mode **read-replica** pour la haute dispo
-- [ ] Interface web minimaliste (sans DefectDojo)
+- [ ] Déploiement Docker Compose (prochain commit)
+- [ ] Scoring EPSS pour prioriser les CVE selon leur probabilité d'exploitation
 
 ---
 
