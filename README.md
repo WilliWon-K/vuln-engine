@@ -151,7 +151,6 @@ vuln-engine/
 ## 🛣️ Roadmap
 
 - [ ] **Déploiement Docker Compose** (prochain commit)
-- [ ] Support du format **CSAF 2.0** pour les sources éditeurs
 - [ ] Scoring **EPSS** en complément du CVSS
 
 - [ ] Mode **read-replica** pour la haute dispo
