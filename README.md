@@ -22,7 +22,7 @@ Dans un parc hétérogène Linux/Windows, savoir **en continu** quelles machines
 - **Léger** — un seul conteneur, pas une usine à gaz
 - **Transparent** — Python lisible, logs clairs, hackable
 
-`vuln-engine` fait tourner tout ça, en production, depuis plusieurs mois chez mon alternance.
+`vuln-engine` fait tourner tout ça, en production, depuis plusieurs mois chez Talan, mon alternance.
 
 ---
 
