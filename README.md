@@ -20,7 +20,7 @@ Dans un parc hétérogène Linux/Windows, savoir **en continu** quelles machines
 - **Taillé pour mon inventaire OCS** — matching automatique, pas de config manuelle
 - **Multi-sources** — ne pas dépendre d'une seule base CVE
 - **Léger** — un seul conteneur, pas une usine à gaz
-- **Transparent** — Python lisible, logs clairs, hackable
+- **Transparent** — Python lisible, logs clairs, facile a modifier
 
 `vuln-engine` fait tourner tout ça, en production, depuis plusieurs mois chez Talan, mon alternance.
 
