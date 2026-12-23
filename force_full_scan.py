@@ -6,13 +6,13 @@ Sources :
   - NVD delta (7 derniers jours)
   - CISA KEV (catalogue complet)
   - Vendor RSS (Microsoft, Debian, Cisco, CERT-FR, CERT-EU, Ubuntu, Red Hat)
-  - InterSystems (scraper page advisories)
+  - Vendor-specific (scraper page advisories)
 """
 import asyncio
 from datetime import datetime, timedelta, timezone
 from ocs_cache import ocs_cache
 from collectors import NVDDeltaCollector, CISAKEVCollector, VendorRSSCollector
-from collectors.intersystems import InterSystemsCollector
+from collectors.vendor_specific import VendorSpecificCollector
 from matching import MatchingEngine
 from alerting import AlertManager
 
@@ -64,17 +64,17 @@ async def full_scan():
     print("     • Ubuntu Security")
     print("     • Red Hat Critical")
 
-    # 5. InterSystems
-    print("\n⏰ [4/5] InterSystems (scraper advisories)...")
-    intersystems = InterSystemsCollector()
-    is_alerts = await intersystems.collect()
+    # 5. Vendor-specific
+    print("\n⏰ [4/5] Vendor-specific (scraper advisories)...")
+    vendor_specific = VendorSpecificCollector()
+    is_alerts = await vendor_specific.collect()
     # Premier run = initial load, pas d'alertes
-    if not is_alerts and intersystems.seen_urls:
+    if not is_alerts and vendor_specific.seen_urls:
         # Force un deuxième run pour tout remonter
-        intersystems.seen_urls.pop()
-        is_alerts = await intersystems.collect()
+        vendor_specific.seen_urls.pop()
+        is_alerts = await vendor_specific.collect()
     all_alerts += is_alerts
-    print(f"   → {len(is_alerts)} advisories InterSystems")
+    print(f"   → {len(is_alerts)} advisories Vendor-specific")
 
     # 6. Résumé
     print("\n" + "=" * 60)

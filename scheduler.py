@@ -5,7 +5,7 @@ S'intègre dans le lifecycle FastAPI (startup/shutdown).
 import logging
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.interval import IntervalTrigger
-from collectors import NVDDeltaCollector, CISAKEVCollector, VendorRSSCollector, InterSystemsCollector
+from collectors import NVDDeltaCollector, CISAKEVCollector, VendorRSSCollector, VendorSpecificCollector
 from matching import MatchingEngine
 from alerting import AlertManager
 from ocs_cache import ocs_cache
@@ -18,7 +18,7 @@ logger = logging.getLogger("vuln-engine.scheduler")
 nvd_collector = NVDDeltaCollector()
 cisa_collector = CISAKEVCollector()
 vendor_collector = VendorRSSCollector()
-intersystems_collector = InterSystemsCollector()
+vendor_specific_collector = VendorSpecificCollector()
 matching_engine = MatchingEngine()
 alert_manager = AlertManager()
 scheduler = AsyncIOScheduler()
@@ -56,10 +56,10 @@ async def run_vendor_rss():
         if matched:
             await alert_manager.dispatch(matched)
 
-async def run_intersystems():
-    """Job InterSystems — toutes les heures."""
-    logger.info("⏰ Running InterSystems collector...")
-    alerts = await intersystems_collector.collect()
+async def run_vendor_specific():
+    """Job Vendor-specific — toutes les heures."""
+    logger.info("⏰ Running Vendor-specific collector...")
+    alerts = await vendor_specific_collector.collect()
     if alerts:
         log_alerts(alerts)
         matched = matching_engine.match(alerts)
@@ -91,10 +91,10 @@ def setup_scheduler():
         name="CISA KEV Collector",
     )
     scheduler.add_job(
-        run_intersystems,
+        run_vendor_specific,
         IntervalTrigger(seconds=settings.VENDOR_RSS_INTERVAL),
-        id="intersystems",
-        name="InterSystems Collector",
+        id="vendor_specific",
+        name="Vendor-specific Collector",
     )
     scheduler.add_job(
         run_vendor_rss,

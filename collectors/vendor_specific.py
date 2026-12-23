@@ -1,5 +1,5 @@
 """
-Collector InterSystems — scrape la page Product Alerts & Advisories.
+Collector vendor_specific — scrape la page Product Alerts & Advisories.
 Pas de flux RSS dispo, on parse le HTML directement.
 """
 import httpx
@@ -8,24 +8,24 @@ import logging
 from datetime import datetime, timezone
 from models import VulnAlert, Severity, AlertSource, FeedStatus
 
-logger = logging.getLogger("vuln-engine.intersystems")
+logger = logging.getLogger("vuln-engine.vendor_specific")
 
-INTERSYSTEMS_URL = "https://www.intersystems.com/support/product-alerts-advisories/"
+vendor_specific_URL = "https://www.vendor_specific.com/support/product-alerts-advisories/"
 
 
-class InterSystemsCollector:
+class vendor_specificCollector:
     def __init__(self):
         self.seen_urls: set[str] = set()
-        self.status = FeedStatus(name="intersystems")
+        self.status = FeedStatus(name="vendor_specific")
 
     async def collect(self) -> list[VulnAlert]:
-        """Scrape les advisories InterSystems."""
+        """Scrape les advisories vendor_specific."""
         alerts = []
         now = datetime.now(timezone.utc)
 
         try:
             async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
-                resp = await client.get(INTERSYSTEMS_URL)
+                resp = await client.get(vendor_specific_URL)
                 resp.raise_for_status()
 
             html = resp.text
@@ -33,7 +33,7 @@ class InterSystemsCollector:
             # Étape 1 : récupère toutes les URLs d'advisories
             urls = re.findall(
                 r'href=["\']'
-                r'(https://www\.intersystems\.com/product-alerts-advisories/[^"\']+)'
+                r'(https://www\.vendor_specific\.com/product-alerts-advisories/[^"\']+)'
                 r'["\']',
                 html,
             )
@@ -52,13 +52,13 @@ class InterSystemsCollector:
                 title = slug.replace("-", " ").title()
                 entries.append((url, title))
 
-            logger.info(f"InterSystems: found {len(entries)} advisories on page")
+            logger.info(f"vendor_specific: found {len(entries)} advisories on page")
 
             # Premier run → on charge sans alerter
             if not self.seen_urls and len(entries) > 3:
                 self.seen_urls = {url for url, _ in entries}
                 logger.info(
-                    f"InterSystems: initial load, {len(self.seen_urls)} advisories catalogued"
+                    f"vendor_specific: initial load, {len(self.seen_urls)} advisories catalogued"
                 )
                 self.status.last_success = now
                 self.status.status = "ok (initial load)"
@@ -94,7 +94,7 @@ class InterSystemsCollector:
 
                 alert = VulnAlert(
                     cve_id=cve_ids[0] if cve_ids else None,
-                    title=f"[INTERSYSTEMS] {title}",
+                    title=f"[vendor_specific] {title}",
                     description=title,
                     severity=severity,
                     source=AlertSource.VENDOR,
@@ -113,10 +113,10 @@ class InterSystemsCollector:
             self.status.status = "ok"
 
             if alerts:
-                logger.warning(f"InterSystems: {len(alerts)} new advisory(ies)")
+                logger.warning(f"vendor_specific: {len(alerts)} new advisory(ies)")
 
         except Exception as e:
-            logger.error(f"InterSystems collection failed: {e}")
+            logger.error(f"vendor_specific collection failed: {e}")
             self.status.errors += 1
             self.status.status = f"error: {e}"
 
